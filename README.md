@@ -27,8 +27,16 @@ in the app's private storage, and you can export it whenever you like.
 
 ## Build
 
-The APK is built in CI — see `.github/workflows/android.yml`. Push to `main` and grab the
-artifact from the workflow run, or push a `v*` tag to attach the APKs to a GitHub release.
+The APK is built in CI, on the same dev/release split as my other Android projects:
+
+- `.github/workflows/dev-build.yaml` — every push to `dev` or `main`, and every pull
+  request: compiles and uploads `copia-dev-apk`.
+- `.github/workflows/release-build.yaml` — every `v*` tag: compiles, builds a release APK
+  named `copia-<tag>.apk` and attaches it to the GitHub release.
+
+Release signing reads `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+`ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. If they are not set the release falls back
+lazily to the debug key with a warning, so a tag still produces an installable APK.
 
 Locally, with a JDK 17 and an Android SDK:
 
