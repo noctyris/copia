@@ -21,3 +21,8 @@ captures/
 # OS
 .DS_Store
 Thumbs.db
+*.jks
+*.keystore
+*.p12
+key.properties
+*.b64
